@@ -242,7 +242,7 @@ export class InputManager {
         const { x, y } = toCanvas(t);
         const start = this.uiTouches.get(t.identifier);
         if (start) {
-          const dx = x - start.x;
+          const dx = x - start.startX;
           if (Math.abs(dx) > SWIPE_THRESHOLD) {
             if (dx < 0) this.touchUIState.swipeLeft  = true;
             else        this.touchUIState.swipeRight = true;
@@ -267,8 +267,8 @@ export class InputManager {
         // UI tap
         const start = this.uiTouches.get(t.identifier);
         if (start) {
-          const dx = Math.abs(x - start.x);
-          const dy = Math.abs(y - start.y);
+          const dx = Math.abs(x - start.startX);
+          const dy = Math.abs(y - start.startY);
           if (dx < 20 && dy < 20) {
             this.touchUIState.tapConfirm = true;
           }
